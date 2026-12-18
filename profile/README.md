@@ -84,15 +84,15 @@ for systemd, Compose, Helm, and macOS/Windows workstation setups.
 · [docker](https://github.com/goharbormaster/drydock-docker)
 · [mock](https://github.com/goharbormaster/drydock-mock)
 
-**Barrelmen** (alerting, `.hbp`): [telegram](https://github.com/goharbormaster/barrelmen-telegram)
+**Barrelmen** (alerting, `.hbp`): [telegram](https://github.com/goharbormaster/barrelman-telegram)
 · [email](https://github.com/goharbormaster/barrelman-email)
-· [webhook](https://github.com/goharbormaster/barrelmen-webhook)
+· [webhook](https://github.com/goharbormaster/barrelman-webhook)
 
 Install any of them with one command:
 
 ```bash
 harbormaster drydock install goharbormaster/drydock-vmware-workstation
-harbormaster barrelman install goharbormaster/barrelmen-telegram
+harbormaster barrelman install goharbormaster/barrelman-telegram
 ```
 
 Write your own against the public SDK — start from
