@@ -30,11 +30,14 @@ forking HarborMaster.
 - **Full cluster lifecycle** — create, import, deploy, power, clean, destroy, and
   grow/shrink clusters from the Web UI, REST API, or CLI; every operation is a
   tracked background job with logs and history.
-- **54 built-in apps** (Helm, Kustomize, manifests) with dependency intelligence,
+- **Cluster blueprints** — save a complete cluster spec (drydock, pools,
+  CNI/CRI/CSI, versions, app set) and start new clusters from it, review-first.
+- **60 built-in apps** (Helm, Kustomize, manifests) with dependency intelligence,
   updates, and external Remote app repositories.
 - **Day-2 operations** — in-place kubeadm upgrades guarded by Pluto scans, Trivy
-  vulnerability scans, selectable CNI and CRI (containerd / CRI-O), deploy onto
-  existing VMs, bare-metal host inventory.
+  vulnerability scans, selectable CNI (Flannel, Calico, Cilium, Antrea,
+  Kube-router), CRI (containerd, CRI-O, cri-dockerd) and storage (CSI from the
+  catalog), deploy onto existing VMs, bare-metal host inventory.
 - **Experimental node autoscaler** — placeholder-Pod demand scales drydock VM
   workers automatically; bare-metal hosts stay manual inventory.
 - **Observability** — Monitoring dashboards, an authenticated Prometheus exporter
@@ -60,7 +63,7 @@ docker run -d --name harbormaster -p 127.0.0.1:8080:8080 \
   -e HARBORMASTER_AUTH_USERNAME=admin \
   -e HARBORMASTER_AUTH_PASSWORD='choose-a-long-password' \
   -e HARBORMASTER_QUARTERMASTER_KEY="$(openssl rand -hex 32)" \
-  ghcr.io/goharbormaster/harbormaster:1.0.0 \
+  ghcr.io/goharbormaster/harbormaster:latest \
   serve --data-dir /data
 
 # UI/API: http://127.0.0.1:8080
@@ -82,11 +85,14 @@ for systemd, Compose, Helm, and macOS/Windows workstation setups.
 · [incus](https://github.com/goharbormaster/drydock-incus)
 · [libvirt](https://github.com/goharbormaster/drydock-libvirt)
 · [docker](https://github.com/goharbormaster/drydock-docker)
+· [kubevirt](https://github.com/goharbormaster/drydock-kubevirt)
 · [mock](https://github.com/goharbormaster/drydock-mock)
 
 **Barrelmen** (alerting, `.hbp`): [telegram](https://github.com/goharbormaster/barrelman-telegram)
 · [email](https://github.com/goharbormaster/barrelman-email)
 · [webhook](https://github.com/goharbormaster/barrelman-webhook)
+· [discord](https://github.com/goharbormaster/barrelman-discord)
+· [slack](https://github.com/goharbormaster/barrelman-slack)
 
 Install any of them with one command:
 
@@ -101,9 +107,9 @@ Write your own against the public SDK — start from
 
 ## Repositories
 
-- [harbormaster](https://github.com/goharbormaster/harbormaster) — the control plane (v1.0.0 “Maiden Voyage”)
+- [harbormaster](https://github.com/goharbormaster/harbormaster) — the control plane (1.x “Maiden Voyage” line)
 - [goharbormaster.github.io](https://github.com/goharbormaster/goharbormaster.github.io) — project website
-- `drydock-*` / `barrelmen-*` / `barrelman-email` — plugin repositories (above)
+- `drydock-*` / `barrelman-*` — plugin repositories (above)
 - `drydock-template` / `barrelmen-template` — plugin scaffolding
 
 ## Documentation & license
